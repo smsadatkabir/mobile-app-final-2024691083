@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'screens/home_screen.dart';
 import 'screens/search_screen.dart';
+import 'screens/favorites_screen.dart';
 
 void main() {
   runApp(const TasteTrailApp());
@@ -59,7 +60,7 @@ class _MainScreenState extends State<MainScreen> {
     final screens = [
       const HomeScreen(),
       const SearchScreen(),
-      const Center(child: Text('Your Favorite Recipes')),
+      const FavoritesScreen(),
     ];
 
     return Scaffold(

@@ -4,6 +4,7 @@ import '../models/category.dart';
 import '../services/meal_api.dart';
 import 'meal_list_screen.dart';
 import 'search_screen.dart';
+import 'about_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -89,14 +90,22 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
 
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFE4D1),
-                      borderRadius: BorderRadius.circular(15),
+                  IconButton(
+                    tooltip: 'About TasteTrail',
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const AboutScreen(),
+                        ),
+                      );
+                    },
+                    style: IconButton.styleFrom(
+                      backgroundColor: const Color(0xFFFFE4D1),
+                      padding: const EdgeInsets.all(12),
                     ),
-                    child: const Icon(
-                      Icons.restaurant_menu,
+                    icon: const Icon(
+                      Icons.info_outline,
                       color: Color(0xFFFF8A3D),
                       size: 28,
                     ),

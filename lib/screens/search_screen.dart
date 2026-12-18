@@ -155,7 +155,19 @@ class _SearchScreenState extends State<SearchScreen> {
                       ),
                     )
                   : errorMessage.isNotEmpty
-                  ? Center(child: Text(errorMessage))
+                  ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(errorMessage, textAlign: TextAlign.center),
+                          const SizedBox(height: 12),
+                          ElevatedButton(
+                            onPressed: searchMeals,
+                            child: const Text('Try Again'),
+                          ),
+                        ],
+                      ),
+                    )
                   : !hasSearched
                   ? const Center(
                       child: Text(
@@ -197,6 +209,18 @@ class _SearchScreenState extends State<SearchScreen> {
                                       width: 100,
                                       height: 90,
                                       fit: BoxFit.cover,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                            return Container(
+                                              width: 100,
+                                              height: 90,
+                                              color: Colors.grey.shade200,
+                                              child: const Icon(
+                                                Icons.restaurant,
+                                                color: Colors.grey,
+                                              ),
+                                            );
+                                          },
                                     ),
                                   ),
                                   const SizedBox(width: 15),
